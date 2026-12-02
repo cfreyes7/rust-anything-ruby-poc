@@ -1,0 +1,32 @@
+{
+  "schema": "rust-anything/report@1",
+  "at": "2026-12-02T18:38:53Z",
+  "port": "f8e5bee1285f3208",
+  "crate_name": "levenshtein-rs",
+  "unit": "lib/text/levenshtein.rb",
+  "language": "Ruby",
+  "language_id": "ruby",
+  "functions": [
+    "distance"
+  ],
+  "cases": 2024,
+  "matched": 2024,
+  "accepted": 0,
+  "comparison": "comparison: exact",
+  "speedup": 18.20456149376808,
+  "bench": [
+    {
+      "fn": "distance",
+      "cases": 2024,
+      "original_ns": 36558.041337333605,
+      "rust_ns": 2008.1802766767235,
+      "speedup": 18.20456149376808
+    }
+  ],
+  "fallback_cases": 0,
+  "enabled": null,
+  "end_state": "bindings",
+  "machine": "Intel(R) Core(TM) i5-1035G4 CPU @ 1.10GHz, 8 cores, Linux",
+  "markdown": "/work/poc/app/rust/levenshtein-rs/report/REPORT.md",
+  "svg": "/work/poc/app/rust/levenshtein-rs/report/card.svg"
+}

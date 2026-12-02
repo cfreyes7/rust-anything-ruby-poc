@@ -1,0 +1,15 @@
+{
+  "unit": "lib/text/levenshtein.rb",
+  "files": 1,
+  "fingerprint": "2868e8e80fa72bb4",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 2024,
+  "cases_hash": "8d8645cdf94eff37",
+  "generated": 2024,
+  "dropped": 0,
+  "inapplicable": 0
+}

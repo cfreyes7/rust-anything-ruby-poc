@@ -1,0 +1,32 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "lib/text/soundex.rb",
+  "language": "ruby",
+  "kind": "ffi",
+  "crate_name": "soundex-rs",
+  "exports": [
+    {
+      "name": "soundex",
+      "file": "lib/text/soundex.rb",
+      "line": 11,
+      "params": [
+        {
+          "name": "str_or_arr",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "prototype": "Text::Soundex.soundex(str_or_arr)"
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "bindings"
+}

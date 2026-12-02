@@ -1,0 +1,45 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "lib/text/levenshtein.rb",
+  "language": "ruby",
+  "kind": "ffi",
+  "crate_name": "levenshtein-rs",
+  "exports": [
+    {
+      "name": "distance",
+      "file": "lib/text/levenshtein.rb",
+      "line": 29,
+      "params": [
+        {
+          "name": "str1",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "str2",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "max_distance",
+          "ts_type": "unknown | undefined",
+          "optional": true,
+          "rest": false,
+          "default": "nil"
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "prototype": "Text::Levenshtein.distance(str1, str2, max_distance = nil)"
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "bindings"
+}

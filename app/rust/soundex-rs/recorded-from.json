@@ -1,0 +1,15 @@
+{
+  "unit": "lib/text/soundex.rb",
+  "files": 1,
+  "fingerprint": "44056fd33aff3b39",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 236,
+  "cases_hash": "6ae0d050177dc5d6",
+  "generated": 236,
+  "dropped": 0,
+  "inapplicable": 0
+}

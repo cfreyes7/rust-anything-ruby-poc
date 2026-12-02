@@ -1,0 +1,236 @@
+{"fn":"soundex","args":[["a",1]],"error":"undefined method `upcase' for an instance of Integer","error_type":"NoMethodError","post":true}
+{"fn":"soundex","args":[null],"ok":null,"post":true}
+{"fn":"soundex","args":[{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"soundex","args":[true],"ok":null,"post":true}
+{"fn":"soundex","args":[0],"ok":null,"post":true}
+{"fn":"soundex","args":["x"],"ok":"X000","post":true}
+{"fn":"soundex","args":[[]],"ok":[],"post":true}
+{"fn":"soundex","args":[{"a":"b"}],"ok":null,"post":true}
+{"fn":"soundex","args":[{}],"ok":null,"post":true}
+{"fn":"soundex","args":[{"zebra":1,"apple":2,"10":3,"2":4,"é":5,"Apple":6}],"ok":null,"post":true}
+{"fn":"soundex","args":[{"n":9007199254740993,"f":1.0e+21,"t":0.1,"neg":-7}],"ok":null,"post":true}
+{"fn":"soundex","args":[[3,1,2]],"error":"undefined method `upcase' for an instance of Integer","error_type":"NoMethodError","post":true}
+{"fn":"soundex","args":["Euler"],"ok":"E460","post":true}
+{"fn":"soundex","args":["Ellery"],"ok":"E460","post":true}
+{"fn":"soundex","args":["Gauss"],"ok":"G200","post":true}
+{"fn":"soundex","args":["Ghosh"],"ok":"G200","post":true}
+{"fn":"soundex","args":["Hilbert"],"ok":"H416","post":true}
+{"fn":"soundex","args":["Heilbronn"],"ok":"H416","post":true}
+{"fn":"soundex","args":["Knuth"],"ok":"K530","post":true}
+{"fn":"soundex","args":["Kant"],"ok":"K530","post":true}
+{"fn":"soundex","args":["Lloyd"],"ok":"L300","post":true}
+{"fn":"soundex","args":["Ladd"],"ok":"L300","post":true}
+{"fn":"soundex","args":["Lukasiewicz"],"ok":"L222","post":true}
+{"fn":"soundex","args":["Lissajous"],"ok":"L222","post":true}
+{"fn":"soundex","args":["SanFrancisco"],"ok":"S516","post":true}
+{"fn":"soundex","args":["San Francisco"],"ok":"S516","post":true}
+{"fn":"soundex","args":[""],"ok":null,"post":true}
+{"fn":"soundex","args":[" "],"ok":null,"post":true}
+{"fn":"soundex","args":["123"],"ok":null,"post":true}
+{"fn":"soundex","args":["a"],"ok":"A000","post":true}
+{"fn":"soundex","args":["A"],"ok":"A000","post":true}
+{"fn":"soundex","args":["ß"],"ok":"S000","post":true}
+{"fn":"soundex","args":["Straße"],"ok":"S362","post":true}
+{"fn":"soundex","args":["ıi"],"ok":"I000","post":true}
+{"fn":"soundex","args":["İstanbul"],"ok":"S351","post":true}
+{"fn":"soundex","args":["ﬁsh"],"ok":"F200","post":true}
+{"fn":"soundex","args":["Ñandú"],"ok":"A530","post":true}
+{"fn":"soundex","args":["Müller"],"ok":"M460","post":true}
+{"fn":"soundex","args":["Ølsen"],"ok":"L250","post":true}
+{"fn":"soundex","args":["O'Brien"],"ok":"O165","post":true}
+{"fn":"soundex","args":["Mc-Donald"],"ok":"M235","post":true}
+{"fn":"soundex","args":["x y z"],"ok":"X200","post":true}
+{"fn":"soundex","args":["Ashcraft"],"ok":"A226","post":true}
+{"fn":"soundex","args":["Tymczak"],"ok":"T522","post":true}
+{"fn":"soundex","args":["Pfister"],"ok":"P236","post":true}
+{"fn":"soundex","args":["Honeyman"],"ok":"H555","post":true}
+{"fn":"soundex","args":["Jackson"],"ok":"J250","post":true}
+{"fn":"soundex","args":["Washington"],"ok":"W252","post":true}
+{"fn":"soundex","args":["Lee"],"ok":"L000","post":true}
+{"fn":"soundex","args":["Gutierrez"],"ok":"G362","post":true}
+{"fn":"soundex","args":["AEIOUY"],"ok":"A000","post":true}
+{"fn":"soundex","args":["BFPV"],"ok":"B000","post":true}
+{"fn":"soundex","args":["HWHW"],"ok":"H000","post":true}
+{"fn":"soundex","args":["Schwarzenegger"],"ok":"S625","post":true}
+{"fn":"soundex","args":["日本"],"ok":null,"post":true}
+{"fn":"soundex","args":["Ω"],"ok":null,"post":true}
+{"fn":"soundex","args":["\t\n"],"ok":null,"post":true}
+{"fn":"soundex","args":["Luis Ramirez"],"ok":"L265","post":true}
+{"fn":"soundex","args":["Andres Martinez"],"ok":"A536","post":true}
+{"fn":"soundex","args":["Jose Perez"],"ok":"J216","post":true}
+{"fn":"soundex","args":["Camila Rivera"],"ok":"C546","post":true}
+{"fn":"soundex","args":["Valentina Perez"],"ok":"V453","post":true}
+{"fn":"soundex","args":["Juan Ramirez"],"ok":"J565","post":true}
+{"fn":"soundex","args":["Nicolas Torres"],"ok":"N242","post":true}
+{"fn":"soundex","args":["Sebastian Sanchez"],"ok":"S123","post":true}
+{"fn":"soundex","args":["Camila Gonzalez"],"ok":"C542","post":true}
+{"fn":"soundex","args":["Luis Reyes"],"ok":"L262","post":true}
+{"fn":"soundex","args":["Camila Rivera"],"ok":"C546","post":true}
+{"fn":"soundex","args":["Carlos Florez"],"ok":"C642","post":true}
+{"fn":"soundex","args":["Camila Torres"],"ok":"C543","post":true}
+{"fn":"soundex","args":["Andres Martinez"],"ok":"A536","post":true}
+{"fn":"soundex","args":["Alejandro Rivera"],"ok":"A425","post":true}
+{"fn":"soundex","args":["Ana Sanchez"],"ok":"A525","post":true}
+{"fn":"soundex","args":["Juan Perez"],"ok":"J516","post":true}
+{"fn":"soundex","args":["Ana Reyes"],"ok":"A562","post":true}
+{"fn":"soundex","args":["Daniela Castro"],"ok":"D542","post":true}
+{"fn":"soundex","args":["Carlos Rodriguez"],"ok":"C642","post":true}
+{"fn":"soundex","args":["Juan Ramirez"],"ok":"J565","post":true}
+{"fn":"soundex","args":["Nicolas Gonzalez"],"ok":"N242","post":true}
+{"fn":"soundex","args":["Luis Ramirez"],"ok":"L265","post":true}
+{"fn":"soundex","args":["Camila Martinez"],"ok":"C545","post":true}
+{"fn":"soundex","args":["Jose Sanchez"],"ok":"J225","post":true}
+{"fn":"soundex","args":["Jose Reyes"],"ok":"J262","post":true}
+{"fn":"soundex","args":["Fabian Reyes"],"ok":"F156","post":true}
+{"fn":"soundex","args":["Carlos Gonzalez"],"ok":"C642","post":true}
+{"fn":"soundex","args":["Sofia Rivera"],"ok":"S161","post":true}
+{"fn":"soundex","args":["Alejandro Rivera"],"ok":"A425","post":true}
+{"fn":"soundex","args":["Camila Perez"],"ok":"C541","post":true}
+{"fn":"soundex","args":["Sebastian Ramirez"],"ok":"S123","post":true}
+{"fn":"soundex","args":["Jose Reyes"],"ok":"J262","post":true}
+{"fn":"soundex","args":["Sofia Perez"],"ok":"S116","post":true}
+{"fn":"soundex","args":["Camila Rivera"],"ok":"C546","post":true}
+{"fn":"soundex","args":["Camila Reyes"],"ok":"C546","post":true}
+{"fn":"soundex","args":["Ana Hernandez"],"ok":"A565","post":true}
+{"fn":"soundex","args":["Jose Gomez"],"ok":"J225","post":true}
+{"fn":"soundex","args":["Jose Florez"],"ok":"J214","post":true}
+{"fn":"soundex","args":["Daniela Gomez"],"ok":"D542","post":true}
+{"fn":"soundex","args":["Jose Florez"],"ok":"J214","post":true}
+{"fn":"soundex","args":["Luis Martinez"],"ok":"L256","post":true}
+{"fn":"soundex","args":["Fabian Florez"],"ok":"F151","post":true}
+{"fn":"soundex","args":["Nicolas Ramirez"],"ok":"N242","post":true}
+{"fn":"soundex","args":["Ana Ramirez"],"ok":"A565","post":true}
+{"fn":"soundex","args":["Sofia Gomez"],"ok":"S125","post":true}
+{"fn":"soundex","args":["Maria Martinez"],"ok":"M656","post":true}
+{"fn":"soundex","args":["Maria Rodriguez"],"ok":"M663","post":true}
+{"fn":"soundex","args":["Ana Perez"],"ok":"A516","post":true}
+{"fn":"soundex","args":["Jose Florez"],"ok":"J214","post":true}
+{"fn":"soundex","args":["Sebastian Reyes"],"ok":"S123","post":true}
+{"fn":"soundex","args":["Alejandro Castro"],"ok":"A425","post":true}
+{"fn":"soundex","args":["Daniela Ramirez"],"ok":"D546","post":true}
+{"fn":"soundex","args":["Valentina Rivera"],"ok":"V453","post":true}
+{"fn":"soundex","args":["Jose Rivera"],"ok":"J261","post":true}
+{"fn":"soundex","args":["Luis Lopez"],"ok":"L241","post":true}
+{"fn":"soundex","args":["Alejandro Florez"],"ok":"A425","post":true}
+{"fn":"soundex","args":["Jose Reyes"],"ok":"J262","post":true}
+{"fn":"soundex","args":["Luis Florez"],"ok":"L214","post":true}
+{"fn":"soundex","args":["Juan Torres"],"ok":"J536","post":true}
+{"fn":"soundex","args":["Sebastian Gonzalez"],"ok":"S123","post":true}
+{"fn":"soundex","args":["Daniela Perez"],"ok":"D541","post":true}
+{"fn":"soundex","args":["Sofia Rodriguez"],"ok":"S163","post":true}
+{"fn":"soundex","args":["Camila Martinez"],"ok":"C545","post":true}
+{"fn":"soundex","args":["Sofia Rivera"],"ok":"S161","post":true}
+{"fn":"soundex","args":["Alejandro Castro"],"ok":"A425","post":true}
+{"fn":"soundex","args":["Juan Gonzalez"],"ok":"J525","post":true}
+{"fn":"soundex","args":["Andres Lopez"],"ok":"A536","post":true}
+{"fn":"soundex","args":["Andres Lopez"],"ok":"A536","post":true}
+{"fn":"soundex","args":["Alejandro Florez"],"ok":"A425","post":true}
+{"fn":"soundex","args":["Camila Gomez"],"ok":"C542","post":true}
+{"fn":"soundex","args":["Sebastian Lopez"],"ok":"S123","post":true}
+{"fn":"soundex","args":["Luis Hernandez"],"ok":"L265","post":true}
+{"fn":"soundex","args":["Valentina Ramirez"],"ok":"V453","post":true}
+{"fn":"soundex","args":["Sofia Torres"],"ok":"S136","post":true}
+{"fn":"soundex","args":["Carlos Rivera"],"ok":"C642","post":true}
+{"fn":"soundex","args":["Nicolas Gonzalez"],"ok":"N242","post":true}
+{"fn":"soundex","args":["Maria Rivera"],"ok":"M661","post":true}
+{"fn":"soundex","args":["Andres Sanchez"],"ok":"A536","post":true}
+{"fn":"soundex","args":["Maria Florez"],"ok":"M614","post":true}
+{"fn":"soundex","args":["Sebastian Hernandez"],"ok":"S123","post":true}
+{"fn":"soundex","args":["Fabian Castro"],"ok":"F152","post":true}
+{"fn":"soundex","args":["Andres Torres"],"ok":"A536","post":true}
+{"fn":"soundex","args":["Fabian Lopez"],"ok":"F154","post":true}
+{"fn":"soundex","args":["Fabian Gonzalez"],"ok":"F152","post":true}
+{"fn":"soundex","args":["Alejandro Ramirez"],"ok":"A425","post":true}
+{"fn":"soundex","args":["Juan Rivera"],"ok":"J561","post":true}
+{"fn":"soundex","args":["Andres Lopez"],"ok":"A536","post":true}
+{"fn":"soundex","args":["Valentina Perez"],"ok":"V453","post":true}
+{"fn":"soundex","args":["Ana Hernandez"],"ok":"A565","post":true}
+{"fn":"soundex","args":["Daniela Rivera"],"ok":"D546","post":true}
+{"fn":"soundex","args":["Valentina Florez"],"ok":"V453","post":true}
+{"fn":"soundex","args":["Andres Sanchez"],"ok":"A536","post":true}
+{"fn":"soundex","args":["Fabian Lopez"],"ok":"F154","post":true}
+{"fn":"soundex","args":["Ana Florez"],"ok":"A514","post":true}
+{"fn":"soundex","args":["Alejandro Sanchez"],"ok":"A425","post":true}
+{"fn":"soundex","args":["Jose Perez"],"ok":"J216","post":true}
+{"fn":"soundex","args":["Camila Ramirez"],"ok":"C546","post":true}
+{"fn":"soundex","args":["Alejandro Rivera"],"ok":"A425","post":true}
+{"fn":"soundex","args":["Sofia Hernandez"],"ok":"S165","post":true}
+{"fn":"soundex","args":["Camila Lopez"],"ok":"C544","post":true}
+{"fn":"soundex","args":["Sebastian Ramirez"],"ok":"S123","post":true}
+{"fn":"soundex","args":["Andres Florez"],"ok":"A536","post":true}
+{"fn":"soundex","args":["Daniela Rodriguez"],"ok":"D546","post":true}
+{"fn":"soundex","args":["Alejandro Reyes"],"ok":"A425","post":true}
+{"fn":"soundex","args":["Ana Martinez"],"ok":"A556","post":true}
+{"fn":"soundex","args":["Sofia Reyes"],"ok":"S162","post":true}
+{"fn":"soundex","args":["Ana Perez"],"ok":"A516","post":true}
+{"fn":"soundex","args":["Fabian Castro"],"ok":"F152","post":true}
+{"fn":"soundex","args":["Juan Hernandez"],"ok":"J565","post":true}
+{"fn":"soundex","args":["Daniela Castro"],"ok":"D542","post":true}
+{"fn":"soundex","args":["Valentina Torres"],"ok":"V453","post":true}
+{"fn":"soundex","args":["Carlos Rodriguez"],"ok":"C642","post":true}
+{"fn":"soundex","args":["Carlos Perez"],"ok":"C642","post":true}
+{"fn":"soundex","args":["Andres Rodriguez"],"ok":"A536","post":true}
+{"fn":"soundex","args":["Valentina Ramirez"],"ok":"V453","post":true}
+{"fn":"soundex","args":["Sofia Lopez"],"ok":"S141","post":true}
+{"fn":"soundex","args":["Daniela Gomez"],"ok":"D542","post":true}
+{"fn":"soundex","args":["Nicolas Reyes"],"ok":"N242","post":true}
+{"fn":"soundex","args":["Carlos Ramirez"],"ok":"C642","post":true}
+{"fn":"soundex","args":["Fabian Gomez"],"ok":"F152","post":true}
+{"fn":"soundex","args":["Ana Martinez"],"ok":"A556","post":true}
+{"fn":"soundex","args":["Maria Reyes"],"ok":"M662","post":true}
+{"fn":"soundex","args":["Sofia Torres"],"ok":"S136","post":true}
+{"fn":"soundex","args":["Sebastian Hernandez"],"ok":"S123","post":true}
+{"fn":"soundex","args":["Sebastian Florez"],"ok":"S123","post":true}
+{"fn":"soundex","args":["Alejandro Sanchez"],"ok":"A425","post":true}
+{"fn":"soundex","args":["Camila Gomez"],"ok":"C542","post":true}
+{"fn":"soundex","args":["Luis Ramirez"],"ok":"L265","post":true}
+{"fn":"soundex","args":["Alejandro Martinez"],"ok":"A425","post":true}
+{"fn":"soundex","args":["Andres Torres"],"ok":"A536","post":true}
+{"fn":"soundex","args":["Alejandro Perez"],"ok":"A425","post":true}
+{"fn":"soundex","args":["Fabian Reyes"],"ok":"F156","post":true}
+{"fn":"soundex","args":["Maria Perez"],"ok":"M616","post":true}
+{"fn":"soundex","args":["Alejandro Reyes"],"ok":"A425","post":true}
+{"fn":"soundex","args":["Carlos Rivera"],"ok":"C642","post":true}
+{"fn":"soundex","args":["Valentina Sanchez"],"ok":"V453","post":true}
+{"fn":"soundex","args":["Maria Reyes"],"ok":"M662","post":true}
+{"fn":"soundex","args":["Daniela Lopez"],"ok":"D544","post":true}
+{"fn":"soundex","args":["Ana Reyes"],"ok":"A562","post":true}
+{"fn":"soundex","args":["Valentina Florez"],"ok":"V453","post":true}
+{"fn":"soundex","args":["Sebastian Reyes"],"ok":"S123","post":true}
+{"fn":"soundex","args":["Juan Hernandez"],"ok":"J565","post":true}
+{"fn":"soundex","args":["Ana Rivera"],"ok":"A561","post":true}
+{"fn":"soundex","args":["Daniela Castro"],"ok":"D542","post":true}
+{"fn":"soundex","args":["Fabian Castro"],"ok":"F152","post":true}
+{"fn":"soundex","args":["Nicolas Torres"],"ok":"N242","post":true}
+{"fn":"soundex","args":["Luis Reyes"],"ok":"L262","post":true}
+{"fn":"soundex","args":["Camila Rivera"],"ok":"C546","post":true}
+{"fn":"soundex","args":["Sebastian Rodriguez"],"ok":"S123","post":true}
+{"fn":"soundex","args":["Reyes"],"ok":"R200","post":true}
+{"fn":"soundex","args":["Gomez"],"ok":"G520","post":true}
+{"fn":"soundex","args":["Rodriguez"],"ok":"R362","post":true}
+{"fn":"soundex","args":["Martinez"],"ok":"M635","post":true}
+{"fn":"soundex","args":["Hernandez"],"ok":"H655","post":true}
+{"fn":"soundex","args":["Lopez"],"ok":"L120","post":true}
+{"fn":"soundex","args":["Gonzalez"],"ok":"G524","post":true}
+{"fn":"soundex","args":["Perez"],"ok":"P620","post":true}
+{"fn":"soundex","args":["Sanchez"],"ok":"S522","post":true}
+{"fn":"soundex","args":["Ramirez"],"ok":"R562","post":true}
+{"fn":"soundex","args":["Torres"],"ok":"T620","post":true}
+{"fn":"soundex","args":["Florez"],"ok":"F462","post":true}
+{"fn":"soundex","args":["Rivera"],"ok":"R160","post":true}
+{"fn":"soundex","args":["Castro"],"ok":"C236","post":true}
+{"fn":"soundex","args":[[]],"ok":[],"post":true}
+{"fn":"soundex","args":[["Rodriguez","San Francisco","ß","Schwarzenegger","San Francisco","Ñandú"]],"ok":["R362","S516","S000","S625","S516","A530"],"post":true}
+{"fn":"soundex","args":[["Kant","Hernandez","日本"]],"ok":["K530","H655",null],"post":true}
+{"fn":"soundex","args":[[]],"ok":[],"post":true}
+{"fn":"soundex","args":[["Lissajous"]],"ok":["L222"],"post":true}
+{"fn":"soundex","args":[["Hilbert","AEIOUY","Tymczak"]],"ok":["H416","A000","T522"],"post":true}
+{"fn":"soundex","args":[["Hernandez","Ashcraft","","\t\n","Ω"]],"ok":["H655","A226",null,null,null],"post":true}
+{"fn":"soundex","args":[["123","Hernandez","Castro","Ølsen"]],"ok":[null,"H655","C236","L250"],"post":true}
+{"fn":"soundex","args":[[]],"ok":[],"post":true}
+{"fn":"soundex","args":[["Ω","Honeyman","Lloyd","Perez"]],"ok":[null,"H555","L300","P620"],"post":true}
+{"fn":"soundex","args":[["Reyes",null,"Gomez"]],"error":"undefined method `upcase' for nil","error_type":"NoMethodError","post":true}
+{"fn":"soundex","args":[[["nested"]]],"error":"undefined method `upcase' for an instance of Array","error_type":"NoMethodError","post":true}
+{"fn":"soundex","args":[42],"ok":null,"post":true}
+{"fn":"soundex","args":[3.5],"ok":null,"post":true}
+{"fn":"soundex","args":[true],"ok":null,"post":true}

@@ -1,0 +1,76 @@
+From d61396b8efdb49057977fd777f66a1aea718b5f9 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Fabi=C3=A1n=20Reyes?=
+ <21994421+cfreyes7@users.noreply.github.com>
+Date: Wed, 2 Dec 2026 16:25:05 -0500
+Subject: [PATCH] fix(ruby): match module_function symbols exactly
+
+`module_function :soundex_str` matched the earlier `soundex` method as a
+substring (`call.contains(":soundex")`), so `soundex` was listed twice and
+`bridge` stopped with "`soundex` is defined twice in `lib/text/soundex.rb`
+(lib/text/soundex.rb:11 and lib/text/soundex.rb:11)".
+
+Compare the call's symbols with `symbols()` instead. Found porting the
+`text` gem's soundex.rb (1.3.1).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ CHANGELOG.md     |  5 +++++
+ src/lang/ruby.rs | 15 +++++++++++++--
+ 2 files changed, 18 insertions(+), 2 deletions(-)
+
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 0560671..53e83d1 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -2,6 +2,11 @@
+ 
+ ## Unreleased
+ 
++- Ruby: `bridge` no longer stops with "`soundex` is defined twice" on a module that declares
++  `module_function :soundex` and then `module_function :soundex_str`. A `module_function` call
++  now matches the symbols it names exactly; before, `:soundex_str` also matched `soundex` as a
++  substring, so the export was listed twice (found porting the `text` gem's `soundex.rb`, by
++  @cfreyes7).
+ - `app record --normalize name=regex` refuses, before it runs the app, a pattern that matches the
+   empty string (`id=`, as from an unset `$PATTERN`, or `id=\d*`), an empty name (`=abc`) and the
+   name of a built-in normalizer (`timestamps=x`). Before, the pattern was saved as given and
+diff --git a/src/lang/ruby.rs b/src/lang/ruby.rs
+index 85f3aaa..10377af 100644
+--- a/src/lang/ruby.rs
++++ b/src/lang/ruby.rs
+@@ -1121,12 +1121,13 @@ fn namespace(
+                 private_names.retain(|n| !public.contains(n));
+             }
+             "call" if is_module && text(item, source).starts_with("module_function") => {
+-                let call = text(item, source);
++                // Exact symbols: `:soundex_str` must not also name `soundex`.
++                let named = symbols(text(item, source));
+                 for m in &instance {
+                     let name = m
+                         .child_by_field_name("name")
+                         .map_or("", |n| text(n, source));
+-                    if call.contains(&format!(":{name}")) {
++                    if named.iter().any(|s| s == name) {
+                         found.extend(method_fn(path, &receiver, *m, source, lines));
+                     }
+                 }
+@@ -1367,6 +1368,16 @@ group :test {
+         assert_eq!(fns[1].params[0].ts_type, "number");
+     }
+ 
++    #[test]
++    fn module_function_symbol_that_extends_another_name_is_not_a_second_export() {
++        // text gem's soundex.rb: `:soundex_str` used to match `soundex` as a substring.
++        let src = "module Soundex\n  def soundex(s)\n    s\n  end\n  module_function :soundex\n\n  \
++                   private\n\n  def soundex_str(s)\n    s\n  end\n  module_function :soundex_str\nend\n";
++        let fns = exports("lib/soundex.rb", src);
++        let names: Vec<&str> = fns.iter().map(|f| f.name.as_str()).collect();
++        assert_eq!(names, ["soundex"]);
++    }
++
+     #[test]
+     fn extend_self_exports_the_public_methods() {
+         let src = "module Slug\n  def size(text) = text.length\n\n  extend self\n\n  \
+-- 
+2.56.0.windows.2
+

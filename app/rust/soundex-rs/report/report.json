@@ -1,0 +1,32 @@
+{
+  "schema": "rust-anything/report@1",
+  "at": "2026-12-02T18:38:38Z",
+  "port": "8dca2906732eb066",
+  "crate_name": "soundex-rs",
+  "unit": "lib/text/soundex.rb",
+  "language": "Ruby",
+  "language_id": "ruby",
+  "functions": [
+    "soundex"
+  ],
+  "cases": 236,
+  "matched": 236,
+  "accepted": 0,
+  "comparison": "comparison: exact",
+  "speedup": 21.41535898555348,
+  "bench": [
+    {
+      "fn": "soundex",
+      "cases": 236,
+      "original_ns": 13050.781009229197,
+      "rust_ns": 609.412198881797,
+      "speedup": 21.41535898555348
+    }
+  ],
+  "fallback_cases": 0,
+  "enabled": null,
+  "end_state": "bindings",
+  "machine": "Intel(R) Core(TM) i5-1035G4 CPU @ 1.10GHz, 8 cores, Linux",
+  "markdown": "/work/poc/app/rust/soundex-rs/report/REPORT.md",
+  "svg": "/work/poc/app/rust/soundex-rs/report/card.svg"
+}
