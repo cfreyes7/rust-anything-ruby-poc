@@ -2,7 +2,7 @@ From d61396b8efdb49057977fd777f66a1aea718b5f9 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Fabi=C3=A1n=20Reyes?=
  <21994421+cfreyes7@users.noreply.github.com>
 Date: Wed, 2 Dec 2026 16:25:05 -0500
-Subject: [PATCH] fix(ruby): match module_function symbols exactly
+Subject: [PATCH 1/2] fix(ruby): match module_function symbols exactly
 
 `module_function :soundex_str` matched the earlier `soundex` method as a
 substring (`call.contains(":soundex")`), so `soundex` was listed twice and

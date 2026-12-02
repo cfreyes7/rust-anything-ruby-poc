@@ -39,7 +39,7 @@ Windows. The laptop's clock varies a lot between runs, hence the ranges.
   wrong ports. One survived (returning `x` above a fractional maximum) and showed a gap in the
   recording, now covered. Another proved to be an equivalent mutant: 0 differences in 100k inputs.
   `tools/difffuzz.rb` found the `-0.0` bug that the recording had missed.
-- **Two fixes to rust-anything** (`patches/`, upstream PRs): a Ruby `module_function :a` /
+- **Two fixes to rust-anything** (`patches/`, upstream PRs [#1245](https://github.com/erkamyaman/rust-anything/pull/1245) and [#1246](https://github.com/erkamyaman/rust-anything/pull/1246)): a Ruby `module_function :a` /
   `:a_longer` pair made `bridge` stop with "defined twice", and the generated `lib.rs` of every
   Ruby crate without `--batch` failed `gate`'s clippy check on unused imports.
 
