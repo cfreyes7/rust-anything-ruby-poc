@@ -2,7 +2,7 @@ From 29f13ac1ce74631f6045a1504ba6c021891dbdf2 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Fabi=C3=A1n=20Reyes?=
  <21994421+cfreyes7@users.noreply.github.com>
 Date: Wed, 2 Dec 2026 16:49:34 -0500
-Subject: [PATCH 2/2] fix(ruby): keep ?, ! and = suffixes in module_function
+Subject: [PATCH 2/3] fix(ruby): keep ?, ! and = suffixes in module_function
  symbols
 
 `symbols()` split on every character but letters, digits, `_`, `:` and

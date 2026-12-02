@@ -1,0 +1,117 @@
+From 69d4ccdbb16b54ee23b0f1eb5a59fcd08ef6d01c Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Fabi=C3=A1n=20Reyes?=
+ <21994421+cfreyes7@users.noreply.github.com>
+Date: Wed, 2 Dec 2026 16:59:20 -0500
+Subject: [PATCH 3/3] fix(ruby): keep operator symbols in module_function
+ exports
+
+`symbols()` only read a symbol that starts with a letter or `_`, so
+`module_function :+` (or `:[]`, `:<=>`) named nothing and the operator
+method dropped out of `exports()`. The substring match before this branch
+did list it, kept in Ruby by `method_fn`'s name check. Read Ruby's
+operator method names whole, longest first (`:[]=` is not `[]`).
+Reported by CodeRabbit on #1245.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ CHANGELOG.md     |  7 ++++---
+ src/lang/ruby.rs | 49 +++++++++++++++++++++++++++++++++++++++---------
+ 2 files changed, 44 insertions(+), 12 deletions(-)
+
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 75d8a39..8f24b4e 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -4,9 +4,10 @@
+ 
+ - Ruby: `bridge` no longer stops with "`soundex` is defined twice" on a module that declares
+   `module_function :soundex` and then `module_function :soundex_str`. A `module_function` call
+-  now matches the symbols it names exactly, `?`, `!` and `=` suffixes included (`:save!` names
+-  `save!`, not `save`); before, `:soundex_str` also matched `soundex` as a substring, so the
+-  export was listed twice (found porting the `text` gem's `soundex.rb`, by @cfreyes7).
++  now matches the symbols it names exactly, `?`, `!` and `=` suffixes and operator names
++  included (`:save!` names `save!`, not `save`; `:+` and `:[]=` stay listed); before,
++  `:soundex_str` also matched `soundex` as a substring, so the export was listed twice (found
++  porting the `text` gem's `soundex.rb`, by @cfreyes7).
+ - `app record --normalize name=regex` refuses, before it runs the app, a pattern that matches the
+   empty string (`id=`, as from an unset `$PATTERN`, or `id=\d*`), an empty name (`=abc`) and the
+   name of a built-in normalizer (`timestamps=x`). Before, the pattern was saved as given and
+diff --git a/src/lang/ruby.rs b/src/lang/ruby.rs
+index 0270d24..683449b 100644
+--- a/src/lang/ruby.rs
++++ b/src/lang/ruby.rs
+@@ -1173,24 +1173,40 @@ fn namespace(
+     scope.pop();
+ }
+ 
+-/// The `:name` symbols a call names (`private :a, :b`).
+-/// The symbol literals in a call, with a method name's `?`, `!` or `=` suffix kept
+-/// (`:save!` is `save!`). Skips `Foo::Bar` and `key:`, and a hash rocket (`:a=>1`) ends at `a`.
++/// Ruby's operator method names, longest first so `:[]=` is not read as `[]`.
++const OPERATORS: [&str; 28] = [
++    "[]=", "===", "<=>", "[]", "==", "=~", "!=", "!~", "<=", ">=", "<<", ">>", "**", "+@", "-@",
++    "+", "-", "*", "/", "%", "<", ">", "!", "~", "&", "|", "^", "`",
++];
++
++/// The symbol literals a call names (`private :a, :b`), with a method name's `?`, `!` or `=`
++/// suffix kept (`:save!` is `save!`) and operator names whole (`:+`, `:[]=`). Skips `Foo::Bar`
++/// and `key:`, and a hash rocket (`:a=>1`) ends at `a`.
+ fn symbols(call: &str) -> Vec<String> {
+     let word = |c: char| c.is_alphanumeric() || c == '_';
+     let chars: Vec<char> = call.chars().collect();
+     let mut out = Vec::new();
+     let mut i = 0;
+     while i < chars.len() {
+-        let starts = chars[i] == ':'
+-            && (i == 0 || !(chars[i - 1] == ':' || word(chars[i - 1])))
+-            && chars
+-                .get(i + 1)
+-                .is_some_and(|&c| c.is_alphabetic() || c == '_');
+-        if !starts {
++        let colon = chars[i] == ':' && (i == 0 || !(chars[i - 1] == ':' || word(chars[i - 1])));
++        if !colon {
+             i += 1;
+             continue;
+         }
++        if !chars
++            .get(i + 1)
++            .is_some_and(|&c| c.is_alphabetic() || c == '_')
++        {
++            let rest: String = chars[i + 1..].iter().take(3).collect();
++            match OPERATORS.iter().find(|op| rest.starts_with(**op)) {
++                Some(op) => {
++                    out.push((*op).to_string());
++                    i += 1 + op.chars().count();
++                }
++                None => i += 1,
++            }
++            continue;
++        }
+         let mut end = i + 1;
+         while chars.get(end).is_some_and(|&c| word(c)) {
+             end += 1;
+@@ -1421,6 +1437,21 @@ group :test {
+         assert_eq!(symbols("private :x=>1, Foo::Bar, key: :y"), ["x", "y"]);
+     }
+ 
++    #[test]
++    fn module_function_operator_symbols_stay_listed() {
++        // `def +(x)` exported with `module_function :+` is listed (and kept in Ruby by
++        // `method_fn`'s name check), not dropped because `:+` is not a word.
++        let src = "module Ops\n  def +(x)\n    x\n  end\n  module_function :+\n\n  \
++                   def [](i)\n    i\n  end\n  module_function :[]\nend\n";
++        let fns = exports("lib/ops.rb", src);
++        let names: Vec<&str> = fns.iter().map(|f| f.name.as_str()).collect();
++        assert_eq!(names, ["+", "[]"]);
++        assert_eq!(
++            symbols("module_function :+, :[]=, :<=>, :-@, :==, :!, :a"),
++            ["+", "[]=", "<=>", "-@", "==", "!", "a"]
++        );
++    }
++
+     #[test]
+     fn extend_self_exports_the_public_methods() {
+         let src = "module Slug\n  def size(text) = text.length\n\n  extend self\n\n  \
+-- 
+2.56.0.windows.2
+
